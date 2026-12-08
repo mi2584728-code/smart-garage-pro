@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Garage Pro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top bar: live counters and the project name -->
+  <header>
+    <div id="stats" class="stats"></div>
+    <div class="brand">
+      <h1>Smart Garage Pro</h1>
+      <p>10 slots &middot; safe spacing &middot; direct exit</p>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Control panel -->
+    <aside>
+      <h2>Control Panel</h2>
+      <label for="slot">Target slot</label>
+      <select id="slot"></select>
+      <input id="plate" placeholder="Plate number (add or search)" maxlength="9">
+
+      <button id="enter" class="blue">Car Enter</button>
+      <button id="exit" class="amber">Car Exit (Selected)</button>
+      <button id="auto" class="gold">Auto Enter: All Free</button>
+      <button id="remove" class="red">Search &amp; Remove</button>
+
+      <h2>Slots Status</h2>
+      <ul id="list"></ul>
+
+      <h2>Entry &amp; Exit Log</h2>
+      <ul id="log"></ul>
+
+      <div class="earn">
+        <p>Total Earnings</p>
+        <b id="earn">$0.00</b>
+        <p>+$15.00 / entry</p>
+      </div>
+    </aside>
+
+    <!-- 3D scene -->
+    <section>
+      <p class="kicker">3D architectural garage &middot; safe spacing &middot; direct exit</p>
+      <canvas id="scene"></canvas>
+    </section>
+
+  </main>
+
+  <!-- Bottom bar: lighting, reset and the status line -->
+  <footer>
+    <button id="light">Night</button>
+    <button id="reset">Reset</button>
+    <p id="say">Garage ready &middot; 10 slots free</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
