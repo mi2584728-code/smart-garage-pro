@@ -1,0 +1,403 @@
+/* Page reset: no default margins, borders stay inside the box */
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+/* Page frame: header, main area, footer stacked in three rows */
+body {
+  height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  color: #cfe3ef;
+  font: 14px/1.45 "Segoe UI", system-ui, sans-serif;
+  background: radial-gradient(130% 100% at 18% 0%, #133149, #0a1524 42%, #04070d);
+}
+
+/* Top bar */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 20px;
+  border-bottom: 1px solid #16283c;
+  background: linear-gradient(#0e1c2c, #091120);
+  box-shadow: 0 14px 34px -26px #000;
+}
+
+/* Row of counter chips */
+.stats {
+  display: flex;
+  gap: 8px;
+}
+
+/* One counter chip */
+.stat {
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  min-width: 74px;
+  padding: 5px 10px;
+  border: 1px solid #1b3348;
+  border-radius: 10px;
+  background: linear-gradient(#112032, #0b1522);
+  box-shadow: inset 0 1px 0 #ffffff0f;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #6d8aa2;
+}
+
+/* The number inside a counter chip */
+.stat b {
+  font-size: 15px;
+  color: #4fe8ff;
+  text-shadow: 0 0 14px #35e6ff59;
+}
+
+/* Project name with a gradient fill */
+.brand h1 {
+  font-size: 17px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: transparent;
+  background: linear-gradient(90deg, #eafaff, #4fe8ff 65%, #9ceaff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 0 14px #35e6ff59);
+}
+
+/* Tagline under the project name */
+.brand p {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: #6b8296;
+  text-align: right;
+}
+
+/* Two column layout: control panel left, scene right */
+main {
+  display: grid;
+  grid-template-columns: 330px 1fr;
+  gap: 16px;
+  padding: 16px 20px;
+  min-height: 0;
+}
+
+/* Control panel card */
+aside {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 14px;
+  overflow: auto;
+  border: 1px solid #17293c;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #0d1726, #0a1220 60%);
+  box-shadow: inset 0 1px 0 #ffffff0f, 0 30px 60px -40px #000, 0 0 70px -40px #35e6ff;
+}
+
+/* Panel section headings */
+h2 {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8fb0c6;
+  margin: 6px 0 1px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #16283c;
+}
+
+/* Field labels */
+label {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: #5e7387;
+}
+
+/* Slot dropdown and plate input */
+select,
+input {
+  width: 100%;
+  padding: 7px 9px;
+  border: 1px solid #1d3048;
+  border-radius: 9px;
+  background: #0c1725;
+  color: #dff1ff;
+  font: inherit;
+  box-shadow: inset 0 1px 3px #00000059;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+/* Glow on the focused field */
+select:focus,
+input:focus {
+  outline: 0;
+  border-color: #35e6ff;
+  box-shadow: 0 0 0 3px #35e6ff26;
+}
+
+/* Shared button shape */
+button {
+  width: 100%;
+  padding: 8px;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  font: 600 12px/1 "Segoe UI", sans-serif;
+  letter-spacing: 0.07em;
+  box-shadow: inset 0 1px 0 #ffffff30, 0 10px 20px -16px #000;
+  transition: filter 0.15s, transform 0.1s, box-shadow 0.15s;
+}
+
+/* Button hover: brighter with a soft glow */
+button:hover {
+  filter: brightness(1.14);
+  box-shadow: inset 0 1px 0 #ffffff4d, 0 0 22px -8px currentColor;
+}
+
+/* Button press: drops by one pixel */
+button:active {
+  transform: translateY(1px);
+}
+
+/* Button colours: enter, exit, auto, remove */
+.blue {
+  background: linear-gradient(#4cbce8, #1a6f9e);
+  color: #03121b;
+}
+
+.amber {
+  background: linear-gradient(#e5a827, #a86f07);
+  color: #1a1000;
+}
+
+.gold {
+  background: linear-gradient(#ffdd5c, #dfa705);
+  color: #1a1400;
+}
+
+.red {
+  background: linear-gradient(#e86855, #a3301f);
+  color: #fff2ef;
+}
+
+/* Slot list container */
+#list {
+  list-style: none;
+  display: grid;
+  gap: 2px;
+}
+
+/* One slot row */
+#list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1px 9px;
+  border: 1px solid #16293d;
+  border-radius: 8px;
+  font-size: 10.5px;
+  cursor: pointer;
+  background: linear-gradient(#0f1b2b, #0b1522);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+/* Status dot in front of each slot row */
+#list li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #ffd94a;
+  box-shadow: 0 0 8px #ffd94a;
+}
+
+/* Row hover */
+#list li:hover {
+  border-color: #2f6280;
+  box-shadow: 0 0 12px -6px #35e6ff;
+}
+
+/* Slot number */
+#list li b {
+  font-weight: 600;
+  color: #a9c3d6;
+  margin-right: auto;
+}
+
+/* Plate or FREE text */
+#list li span {
+  color: #6d8aa2;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dot turns cyan when the slot holds a car */
+#list li.used::before {
+  background: #35e6ff;
+  box-shadow: 0 0 8px #35e6ff;
+}
+
+/* Occupied plate text */
+#list li.used span {
+  color: #7be0ff;
+}
+
+/* Row picked in the dropdown */
+#list li.sel {
+  border-color: #35e6ff;
+  box-shadow: 0 0 14px -3px #35e6ff99, inset 0 0 14px -8px #35e6ff;
+}
+
+/* Log list */
+#log {
+  list-style: none;
+  font: 9.5px/1.7 ui-monospace, Consolas, monospace;
+  color: #7fa0b8;
+}
+
+/* One log line */
+#log li {
+  padding-left: 8px;
+  border-left: 2px solid #1c3350;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Newest log line */
+#log li:first-child {
+  color: #d8f4ff;
+  border-left-color: #35e6ff;
+}
+
+/* Earnings card */
+.earn {
+  margin-top: 8px;
+  padding: 7px;
+  text-align: center;
+  border: 1px solid #4a3a12;
+  border-radius: 12px;
+  background: radial-gradient(120% 130% at 50% 0%, #3a2a08, #140f04);
+  box-shadow: inset 0 0 26px -14px #ffd94a;
+}
+
+/* Earnings captions */
+.earn p {
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8a7a4d;
+}
+
+/* Earnings amount */
+.earn b {
+  display: block;
+  font-size: 23px;
+  color: #ffd94a;
+  text-shadow: 0 0 20px #ffd94a66;
+}
+
+/* Scene column */
+section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+
+/* Caption above the scene */
+.kicker {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #ffd94a;
+}
+
+/* Gold rule after the caption */
+.kicker::after {
+  content: "";
+  width: 46px;
+  height: 1px;
+  background: linear-gradient(90deg, #ffd94a, transparent);
+}
+
+/* The 3D canvas */
+canvas {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  border: 1px solid #16304a;
+  border-radius: 16px;
+  background: radial-gradient(100% 95% at 50% 52%, transparent 52%, #000000b3), radial-gradient(120% 100% at 50% 8%, #0b1d31, #03050a 72%);
+  box-shadow: inset 0 0 70px -24px #0a2a3d, 0 34px 70px -50px #000;
+}
+
+/* Bottom bar */
+footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 20px 14px;
+}
+
+/* Round pill buttons in the footer */
+footer button {
+  width: auto;
+  padding: 8px 18px;
+  border-radius: 999px;
+  color: #cfe9ff;
+  background: linear-gradient(#173350, #0d1e30);
+  box-shadow: inset 0 1px 0 #ffffff26;
+}
+
+/* Status line, pushed to the right */
+#say {
+  margin-left: auto;
+  font-size: 11px;
+  color: #7f9bb0;
+}
+
+/* Phone layout: scene on top, panel underneath, no fixed page height */
+@media (max-width: 820px) {
+  body {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  main {
+    grid-template-columns: 1fr;
+  }
+
+  aside {
+    order: 2;
+  }
+
+  canvas {
+    min-height: 52vh;
+  }
+
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .brand h1 {
+    font-size: 15px;
+  }
+
+  .brand p {
+    text-align: left;
+  }
+
+  .kicker {
+    justify-content: flex-start;
+  }
+}
