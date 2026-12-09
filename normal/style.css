@@ -401,3 +401,98 @@ footer button {
     justify-content: flex-start;
   }
 }
+
+/* Horizontal drag on the scene tilts it; vertical drags still scroll the page */
+canvas {
+  touch-action: pan-y;
+  cursor: ew-resize;
+}
+
+/* Presentation mode: the panel steps aside and the scene fills the row */
+body.present main {
+  grid-template-columns: 1fr;
+}
+
+body.present aside {
+  display: none;
+}
+
+/* Footer keeps its buttons and the link on screen on a narrow phone */
+footer {
+  flex-wrap: wrap;
+}
+
+/* A footer button that is switched on, like the auto demo while it runs */
+footer button.on {
+  background: linear-gradient(#4cbce8, #1a6f9e);
+  color: #03121b;
+}
+
+/* Question mark button */
+.ask {
+  padding: 8px 14px;
+  font-weight: 700;
+}
+
+/* Link to the other project, shaped like a footer pill */
+.other {
+  padding: 8px 16px;
+  border-radius: 999px;
+  color: #cfe9ff;
+  font-size: 12px;
+  text-decoration: none;
+  background: linear-gradient(#173350, #0d1e30);
+  box-shadow: inset 0 1px 0 #ffffff26;
+}
+
+/* Details card for the car the visitor tapped */
+#info {
+  position: fixed;
+  bottom: 78px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 16px;
+  border: 1px solid #35e6ff59;
+  border-radius: 12px;
+  font-size: 12px;
+  color: #dff1ff;
+  background: #0b1522f2;
+  box-shadow: 0 0 26px -8px #35e6ff;
+  z-index: 10;
+}
+
+/* Help and about panels: the Arabic description of every button, and the project */
+#helpbox,
+#about {
+  position: fixed;
+  bottom: 78px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(480px, 92vw);
+  max-height: 62vh;
+  overflow: auto;
+  padding: 14px 16px;
+  border: 1px solid #1b3348;
+  border-radius: 14px;
+  background: #0b1522f7;
+  box-shadow: 0 24px 60px -20px #000;
+  direction: rtl;
+  text-align: right;
+  z-index: 11;
+}
+
+#helpbox h3,
+#about h3 {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  margin-bottom: 8px;
+  color: #8fb0c6;
+}
+
+#helpbox ul,
+#about ul {
+  list-style: none;
+  font-size: 12px;
+  line-height: 1.9;
+  color: #a9c3d6;
+}
