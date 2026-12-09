@@ -54,6 +54,9 @@ let lit = 1;
 // Slot chosen in the dropdown
 let target = 0;
 
+// Vertical compression of the floor; a drag on the scene changes it
+let squash = 0.44;
+
 // Barrier angle, 0 = closed, about 1.15 = open
 let arm = 0;
 
@@ -75,7 +78,7 @@ const rgb = (c, k) => `rgb(${c[0] * k | 0},${c[1] * k | 0},${c[2] * k | 0})`;
 // Isometric projection: garage units on the floor plan to screen pixels
 const proj = (x, y, z = 0) => [
   VW / 2 + (x - y) * S * 0.87,
-  VH / 2 - 4.5 * S + (x + y) * S * 0.44 - z * S,
+  VH / 2 - 10 * squash * S + (x + y) * S * squash - z * S,
 ];
 
 // Centre of slot i on the floor plan
@@ -269,6 +272,7 @@ function enter() {
     dir: 'x',
     slot: target,
     plate: plate() || randPlate(),
+    time: Date.now(),
     color: PAINT[Math.random() * PAINT.length | 0],
     path: [[0.6, 5], [px, 5], [px, py]],
   };
@@ -279,6 +283,7 @@ function enter() {
   addLog(`Car Enter -> Slot ${target + 1} - ${car.plate}`);
   say(`${car.plate} entering slot ${target + 1}`);
   render();
+  save();
 }
 
 // Sends the car in the chosen slot back out
@@ -295,6 +300,7 @@ function exit() {
   addLog(`Car Exit <- Slot ${target + 1} - ${car.plate}`);
   say(`${car.plate} leaving`);
   render();
+  save();
 }
 
 // Fills every free slot
@@ -307,6 +313,7 @@ function autoEnter() {
   });
   target = 0;
   render();
+  save();
 }
 
 // Removes the car whose plate is typed in the input
@@ -322,6 +329,7 @@ function remove() {
   addLog(`Removed -> Slot ${i + 1} - ${car.plate}`);
   say(`${car.plate} removed`);
   render();
+  save();
 }
 
 // Clears the garage
@@ -332,6 +340,11 @@ function reset() {
   income = 0;
   target = 0;
   say('Garage reset');
+  localStorage.removeItem(KEY);
+  $('info').hidden = true;
+  if (demo) {
+    toggleDemo();
+  }
   render();
 }
 
@@ -357,6 +370,128 @@ function pickRow(e) {
 
   target = +li.dataset.i;
   render();
+}
+
+// ---------------------------------------------------------------------------
+// Saved garage, presentation mode and the tilt drag
+// ---------------------------------------------------------------------------
+
+// Key the garage is saved under in localStorage
+const KEY = 'smart-garage-pro';
+
+// Keeps the parked cars, the log and the earnings for the next visit
+function save() {
+  const saved = slots.map(c => c && [c.plate, c.color, c.time]);
+  localStorage.setItem(KEY, JSON.stringify({ saved, log, income }));
+}
+
+// Brings the saved garage back after a refresh, cars already in their slots
+function load() {
+  const data = JSON.parse(localStorage.getItem(KEY) || 'null');
+  if (!data) {
+    return;
+  }
+  slots = (data.saved || []).map((car, i) => car && { x: slotPos(i)[0], y: slotPos(i)[1], dir: 'y', slot: i, plate: car[0], color: car[1], time: car[2] || Date.now(), path: [] });
+  cars = slots.filter(Boolean);
+  log = data.log || [];
+  income = data.income || 0;
+  say('Garage restored from the last visit');
+}
+
+// Presentation mode: the panel steps aside and the scene fills the screen
+function present() {
+  const on = document.body.classList.toggle('present');
+  $('present').textContent = on ? 'Exit' : 'Present';
+  fit();
+}
+
+// Pointer x where the tilt drag started, and whether a drag is running
+let dragX = 0;
+let dragging = false;
+let moved = false;
+
+function dragStart(e) {
+  dragging = true;
+  moved = false;
+  dragX = e.clientX;
+}
+
+function dragMove(e) {
+  if (!dragging) {
+    return;
+  }
+  moved = moved || Math.abs(e.clientX - dragX) > 3;
+  squash = Math.min(0.52, Math.max(0.30, squash + (e.clientX - dragX) * 0.0012));
+  dragX = e.clientX;
+  draw();
+}
+
+// A press without movement is a tap on the scene, so it picks a car
+function dragEnd(e) {
+  if (dragging && !moved && e.target === cv) {
+    pickCar(e);
+  }
+  dragging = false;
+}
+
+// ---------------------------------------------------------------------------
+// Auto demo, help panel and the tapped car
+// ---------------------------------------------------------------------------
+
+// Auto demo: cars come and go by themselves so the scene is alive on open
+let demo = 0;
+
+function demoStep() {
+  const free = slots.map((c, i) => (c ? -1 : i)).filter(i => i >= 0);
+  const used = slots.map((c, i) => (c ? i : -1)).filter(i => i >= 0);
+  const pool = used.length > 6 ? used : free;
+  if (!pool.length) {
+    return;
+  }
+  target = pool[Math.random() * pool.length | 0];
+  slots[target] ? exit() : enter();
+}
+
+// Starts or stops the automatic demo
+function toggleDemo() {
+  if (demo) {
+    clearInterval(demo);
+    demo = 0;
+  } else {
+    $('plate').value = '';
+    demo = setInterval(demoStep, 2400);
+  }
+  $('demo').textContent = demo ? 'Demo: On' : 'Auto Demo';
+  $('demo').classList.toggle('on', !!demo);
+}
+
+// Opens or closes the help panel
+function help() {
+  const box = $('helpbox');
+  box.hidden = !box.hidden;
+  $('help').classList.toggle('on', !box.hidden);
+}
+
+// Opens or closes the about panel
+function about() {
+  const box = $('about');
+  box.hidden = !box.hidden;
+  $('aboutbtn').classList.toggle('on', !box.hidden);
+}
+
+// Shows the plate, entry time and fee of the car the visitor tapped
+function pickCar(e) {
+  const box = cv.getBoundingClientRect();
+  const x = e.clientX - box.left;
+  const y = e.clientY - box.top;
+  const near = c => c && Math.hypot(proj(c.x, c.y, 0.35)[0] - x, proj(c.x, c.y, 0.35)[1] - y) < 46;
+  const hit = slots.find(near);
+  $('info').hidden = !hit;
+  if (!hit) {
+    return;
+  }
+  const when = new Date(hit.time).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+  $('info').innerHTML = `<b>${hit.plate}</b> &middot; Slot ${hit.slot + 1} &middot; entered ${when} &middot; $${FEE.toFixed(2)}`;
 }
 
 // ---------------------------------------------------------------------------
@@ -438,10 +573,20 @@ $('light').onclick = toggleLight;
 $('slot').onchange = pickSlot;
 $('list').onclick = pickRow;
 
+// Presentation, auto demo, help and the tilt drag on the scene
+$('present').onclick = present;
+$('demo').onclick = toggleDemo;
+$('help').onclick = help;
+$('aboutbtn').onclick = about;
+cv.addEventListener('pointerdown', dragStart);
+cv.addEventListener('pointermove', dragMove);
+addEventListener('pointerup', dragEnd);
+
 // Keep the scene sharp when the window changes size
 addEventListener('resize', fit);
 
-// First paint
+// First paint: the saved garage first, then the scene
+load();
 fit();
 render();
 requestAnimationFrame(tick);
