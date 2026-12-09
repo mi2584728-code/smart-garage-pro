@@ -52,12 +52,55 @@
 
   </main>
 
-  <!-- Bottom bar: lighting, reset and the status line -->
+  <!-- Bottom bar: lighting, presentation, auto demo, reset, help and the status line -->
   <footer>
     <button id="light">Night</button>
+    <button id="present">Present</button>
+    <button id="demo">Auto Demo</button>
     <button id="reset">Reset</button>
+    <button id="help" class="ask" title="Help">?</button>
+    <button id="aboutbtn">About</button>
+    <a class="other" href="https://mi2584728-code.github.io/robot-3d/normal/" target="_blank" rel="noopener">Robot 3D &nearr;</a>
     <p id="say">Garage ready &middot; 10 slots free</p>
   </footer>
+
+  <!-- Details of a car the visitor taps on the scene -->
+  <div id="info" hidden></div>
+
+  <!-- About panel: the project, the course and what it covers -->
+  <div id="about" hidden>
+    <h3>عن المشروع</h3>
+    <ul>
+      <li><b>الاسم</b> - محمد إبراهيم.</li>
+      <li><b>المقرر</b> - Computer Graphics: مشروع الجراج الذكي (Smart Garage).</li>
+      <li><b>الأدوات</b> - HTML5، CSS3، JavaScript على Canvas 2D، بدون أي مكتبات خارجية.</li>
+      <li><b>البيئة</b> - VS Code و Live Server ومتصفح Chrome، بلا خطوة بناء.</li>
+      <li><b>المشهد</b> - إسقاط آيزومتري محسوب رياضياً، عشر فتحات، بوابة وحاجز ومصابيح، وإضاءة ليل ونهار.</li>
+      <li><b>الحركة</b> - السيارات تدخل وتخرج على مسارات محسوبة، والحاجز يفتح عند الانتظار.</li>
+      <li><b>الحساب</b> - رسم دخول لكل سيارة، سجل للدخول والخروج، وإجمالي الأرباح.</li>
+      <li><b>الواجهة</b> - لوحة تحكم كاملة، عدادات حية، ووضع عرض يخفي اللوحة.</li>
+      <li><b>الإضافات</b> - حفظ الحالة بعد إعادة التحميل، إمالة المشهد بالسحب، عرض تلقائي، وبيانات السيارة باللمس.</li>
+    </ul>
+  </div>
+
+  <!-- Help panel: what every button does, opened by the question mark -->
+  <div id="helpbox" hidden>
+    <h3>ماذا يفعل كل زر؟</h3>
+    <ul>
+      <li><b>Car Enter</b> - إدخال سيارة في الفتحة المختارة.</li>
+      <li><b>Car Exit (Selected)</b> - إخراج السيارة من الفتحة المختارة.</li>
+      <li><b>Auto Enter: All Free</b> - ملء كل الفتحات الفارغة بسيارات.</li>
+      <li><b>Search &amp; Remove</b> - حذف السيارة التي تحمل اللوحة المكتوبة.</li>
+      <li><b>Target slot</b> - اختيار الفتحة من القائمة أو بالضغط على صفها.</li>
+      <li><b>Night</b> - تبديل الإضاءة بين الليل والنهار.</li>
+      <li><b>Present</b> - وضع العرض: يخفي اللوحة الجانبية ليملأ المشهد الشاشة.</li>
+      <li><b>Auto Demo</b> - عرض تلقائي: سيارات تدخل وتخرج وحدها.</li>
+      <li><b>Reset</b> - مسح كل شيء والبدء من جديد.</li>
+      <li>سحب أفقي على المشهد - إمالة المشهد ليظهر أكثر عمقاً.</li>
+      <li>الضغط على سيارة - لوحتها ووقت دخولها ورسم الدخول.</li>
+      <li>الرابط في التذييل - يفتح مشروع الروبوت.</li>
+    </ul>
+  </div>
 
   <script src="script.js"></script>
 </body>
